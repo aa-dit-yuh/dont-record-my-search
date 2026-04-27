@@ -1,5 +1,5 @@
 deleteMySearch = () => {
-  chrome.history.search({'text': 'google.co'}, (results) => {
+  chrome.history.search({'text': 'google.com'}, (results) => {
     console.log(results);
     results.map((result) => {
       chrome.history.deleteUrl({'url': result.url});
@@ -16,4 +16,4 @@ chrome.alarms.onAlarm.addListener((alarm) => {
     deleteMySearch();
 });
 // Triggers when icon is clicked
-chrome.browserAction.onClicked.addListener(deleteMySearch);
+chrome.action.onClicked.addListener(deleteMySearch);
